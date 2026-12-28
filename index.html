@@ -376,7 +376,7 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 .v-desc{ color:var(--mute); max-width:72ch; }
 .v-desc p{ margin:0 0 .7em; }
 .v-desc p:last-child{ margin-bottom:0; }
-@media (min-width: 1000px){ .v-desc.cols{ max-width:none; columns:2; column-gap:44px; } }
+.v-desc.cols{ max-width:none; display:grid; grid-template-columns:1fr 1fr; column-gap:44px; }
 .v-stage{ position:relative; flex:none; display:flex; align-items:center; justify-content:center; min-height:min(40vh, 420px); padding:14px; background:#141212; border:3px solid #2A2626; overflow:hidden; }
 .v-stage.paper{ background:radial-gradient(ellipse at center, #4A4444 0%, #2A2626 50%, #141212 100%); }
 .v-stage img{ display:block; max-width:100%; width:auto; height:auto; max-height:max(220px, calc(100vh - 400px)); max-height:max(220px, calc(100dvh - 400px)); }
@@ -1710,18 +1710,39 @@ document.documentElement.classList.add("js");
   const prevBtn = V.querySelector(".v-prev"), nextBtn = V.querySelector(".v-next");
   let cur = null, idx = 0, opener = null;
   const vDesc = document.getElementById("v-desc");
-  const setDesc = t => {
+  const paras = t => t.trim().split("\n\n").map(x => {
+    const p = document.createElement("p");
+    p.textContent = x;
+    return p;
+  });
+  const splitText = t => {
+    let best = null;
+    for (const m of t.matchAll(/[.!?][”"’)]?(\s+)(?=[A-Z“"])/g)) {
+      const at = m.index + m[0].length, cost = Math.max(at, t.length - at) / t.length + (m[1].includes("\n") ? 0 : .05);
+      if (!best || cost < best.cost) best = {
+        at: at,
+        cost: cost
+      };
+    }
+    return best && best.cost < .75 ? [ t.slice(0, best.at), t.slice(best.at) ] : null;
+  };
+  const wideDesc = matchMedia("(min-width: 1000px)");
+  const setDesc = (t, again) => {
     vDesc.hidden = !t;
-    if (vDesc.dataset.t === t) return;
+    if (vDesc.dataset.t === t && !again) return;
     vDesc.dataset.t = t;
-    vDesc.replaceChildren(...t.split("\n\n").map(x => {
-      const p = document.createElement("p");
-      p.textContent = x;
-      return p;
-    }));
-    vDesc.classList.toggle("cols", t.length > 320);
+    const halves = wideDesc.matches && t.length > 320 ? splitText(t) : null;
+    vDesc.classList.toggle("cols", !!halves);
+    vDesc.replaceChildren(...halves ? halves.map(h => {
+      const d = document.createElement("div");
+      d.append(...paras(h));
+      return d;
+    }) : paras(t));
     if (typeof fitViewer === "function" && !V.hidden) fitViewer();
   };
+  wideDesc.addEventListener("change", () => {
+    if (vDesc.dataset.t) setDesc(vDesc.dataset.t, true);
+  });
   const cache = new Map;
   const load = src => {
     if (!cache.has(src)) {
