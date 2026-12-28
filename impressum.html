@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-title-en="Legal notice – Roland Straton">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,15 +9,23 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="legal.css">
+<script src="legal.js">
+</script>
+<noscript><style>.only-de, .only-en{ display:revert !important; }</style></noscript>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html"><span class="brand-tile">RS</span><span class="brand-name">ROLAND STRATON</span></a>
-  <a class="back" href="index.html">← Zur Startseite</a>
+  <div class="tools">
+    <a class="back only-de" href="index.html" lang="de">← <span class="long">Zur </span>Startseite</a>
+    <a class="back only-en" href="index.html" lang="en">← <span class="long">Back to </span>home</a>
+    <nav class="lang" aria-label="Sprache / Language"><a href="#de" data-set="de" lang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="#en" data-set="en" lang="en" aria-label="English">EN</a></nav>
+  </div>
 </div></header>
 <main class="wrap doc">
+<div class="only-de" lang="de">
   <h1>Impressum</h1>
-  <h2>Angaben gemäß § 5 DDG</h2>
+  <h2>Angaben gemäß §&nbsp;5&nbsp;DDG</h2>
   <address>
     Roland Straton<br>
     Fliederweg 14<br>
@@ -29,10 +37,29 @@
     Telefon: <a href="tel:+4915908452072">+49 159 08452072</a><br>
     E-Mail: <a href="mailto:stratonroland@gmail.com">stratonroland@gmail.com</a>
   </p>
+</div>
+<noscript><a id="en"></a></noscript>
+<div class="only-en" lang="en">
+  <h1>Legal notice</h1>
+  <p class="note">This is a translation for your convenience. If the two versions differ, the German one applies.</p>
+  <h2>Information according to §&nbsp;5&nbsp;DDG</h2>
+  <address>
+    Roland Straton<br>
+    Fliederweg 14<br>
+    14469 Potsdam<br>
+    Germany
+  </address>
+  <h2>Contact</h2>
+  <p>
+    Phone: <a href="tel:+4915908452072">+49 159 08452072</a><br>
+    Email: <a href="mailto:stratonroland@gmail.com">stratonroland@gmail.com</a>
+  </p>
+</div>
 </main>
 <footer class="foot"><div class="wrap">
   <span>ROLAND STRATON, 2026</span>
-  <nav><a href="impressum.html" aria-current="page">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <nav class="only-de" lang="de"><a href="impressum.html" aria-current="page">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <nav class="only-en" lang="en"><a href="impressum.html#en" aria-current="page">Legal notice</a><a href="datenschutz.html#en">Privacy</a></nav>
 </div></footer>
 </body>
 </html>
