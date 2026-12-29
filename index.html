@@ -266,7 +266,11 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 }
 .sec-head.hit h2::after{ transform:scaleX(1); }
 .sec-head p{ max-width:38ch; color:var(--mute); }
-.work{ padding-block:110px 130px; }
+.work{ position:relative; isolation:isolate; padding-block:110px 130px; }
+.work > .wrap{ position:relative; z-index:1; }
+.raster{ position:absolute; inset:-126px 0 -140px; z-index:0; pointer-events:none; }
+.raster canvas{ position:sticky; top:0; display:block; width:100%; height:100vh; height:100lvh; max-height:100%; }
+@media (min-width: 2001px){ .raster canvas{ -webkit-mask-image:linear-gradient(90deg, transparent, #000 220px calc(100% - 220px), transparent); mask-image:linear-gradient(90deg, transparent, #000 220px calc(100% - 220px), transparent); } }
 .board{ display:grid; grid-template-columns:repeat(12, 1fr); gap:60px 38px; }
 .case{ position:relative; min-width:0; text-decoration:none; color:inherit; display:block; cursor:pointer; }
 @media (hover:hover) and (pointer:fine){ .case, .case *{ cursor:url(glove.png) 10 3, pointer; cursor:-webkit-image-set(url(glove.png) 1x, url(glove@2x.png) 2x) 10 3, pointer; cursor:image-set(url(glove.png) 1x, url(glove@2x.png) 2x) 10 3, pointer; } }
@@ -292,11 +296,11 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 .case.red .card{ background:var(--red); border-color:var(--ink); box-shadow:10px 10px 0 var(--paper); }
 .case:hover .card, .case:focus-visible .card{ transform:rotate(0) scale(1.03); box-shadow:14px 14px 0 var(--ink); }
 .case:hover .burst, .case:focus-visible .burst{ transform:scale(1) rotate(0); }
-.case.hit .card{ animation:thump .45s cubic-bezier(.2,1.6,.4,1) calc(var(--d, 0) * .08s) backwards; }
-@keyframes thump{
-  0%{ transform:rotate(calc(var(--tilt) * -4)) scale(1.1); }
-  100%{ transform:rotate(var(--tilt)); }
-}
+.case.wait .card, .case.wait .burst, .case.wait .open{ visibility:hidden; }
+.case.wait .half{ position:absolute; z-index:2; margin:0; visibility:visible; pointer-events:none; }
+.slash{ position:absolute; z-index:4; width:14px; pointer-events:none; }
+.slash i{ position:absolute; inset:0; background:var(--red); clip-path:polygon(50% 0, 100% 46%, 50% 100%, 0 54%); transform-origin:50% 0; }
+@media print{ .case.wait .card{ visibility:visible; } }
 .cover{ position:relative; aspect-ratio:16 / 10; max-width:100%; overflow:hidden; border-bottom:6px solid var(--paper); background:var(--ink); }
 .case.red .cover{ border-color:var(--ink); }
 .cover img{ display:block; max-width:none; }
@@ -867,13 +871,14 @@ document.documentElement.classList.add("js");
     </div></div>
   </div>
   <section id="work" class="work">
+    <div class="raster" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Case files</h2>
         <p>Most of these are personal projects, except the YouTube thumbnails, which are client work.</p>
       </div>
       <div class="board">
-        <a class="case w7 reveal" href="#work" data-case="0" style="--d:0" aria-label="Open YouTube thumbnails">
+        <a class="case w7" href="#work" data-case="0" aria-label="Open YouTube thumbnails">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:-2deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -887,7 +892,7 @@ document.documentElement.classList.add("js");
           </div>
           <span class="open" aria-hidden="true">OPEN!</span>
         </a>
-        <a class="case w5 drop gold reveal" href="#work" data-case="1" style="--d:1" aria-label="Open Pacific Calm logo design">
+        <a class="case w5 drop gold" href="#work" data-case="1" aria-label="Open Pacific Calm logo design">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:1.4deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -901,7 +906,7 @@ document.documentElement.classList.add("js");
           </div>
           <span class="open" aria-hidden="true">OPEN!</span>
         </a>
-        <a class="case w5 reveal" href="#work" data-case="2" style="--d:2" aria-label="Open Key of the Elden Castle">
+        <a class="case w5" href="#work" data-case="2" aria-label="Open Key of the Elden Castle">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:2deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -915,7 +920,7 @@ document.documentElement.classList.add("js");
           </div>
           <span class="open" aria-hidden="true">OPEN!</span>
         </a>
-        <a class="case w7 lift reveal" href="#work" data-case="3" style="--d:0" aria-label="Open Travelio landing page">
+        <a class="case w7 lift" href="#work" data-case="3" aria-label="Open Travelio landing page">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:-1.4deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -929,7 +934,7 @@ document.documentElement.classList.add("js");
           </div>
           <span class="open" aria-hidden="true">OPEN!</span>
         </a>
-        <a class="case w5 off2 drop reveal" href="#work" data-case="4" style="--d:1" aria-label="Open Stunning Nature magazine">
+        <a class="case w5 off2 drop" href="#work" data-case="4" aria-label="Open Stunning Nature magazine">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:-2.2deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -943,7 +948,7 @@ document.documentElement.classList.add("js");
           </div>
           <span class="open" aria-hidden="true">OPEN!</span>
         </a>
-        <a class="case w5 reveal" href="#work" data-case="5" style="--d:2" aria-label="Open Halloween party poster">
+        <a class="case w5" href="#work" data-case="5" aria-label="Open Halloween party poster">
           <span class="burst" aria-hidden="true"></span>
           <div class="card" style="--tilt:1.8deg">
             <span class="tape-strip" aria-hidden="true"></span>
@@ -2295,6 +2300,271 @@ document.documentElement.classList.add("js");
     passive: true
   });
   top.addEventListener("focusin", () => top.classList.remove("away"));
+})();
+</script>
+<script>
+(function() {
+  const work = document.getElementById("work"), layer = work && work.querySelector(".raster");
+  if (!layer) return;
+  const cv = layer.querySelector("canvas"), g = cv.getContext("2d");
+  const cases = [ ...work.querySelectorAll(".case") ], cardOf = c => c.querySelector(".card");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const A = 20, B = A / 2, LEVELS = 7, RING = 1150, REACH = 150;
+  const INK = 4278848010, ramp = (r, gr, b) => Uint32Array.from({
+    length: 256
+  }, (_, a) => {
+    const m = c => Math.round(10 + (c - 10) * a / 255);
+    return (4278190080 | m(b) << 16 | m(gr) << 8 | m(r)) >>> 0;
+  });
+  const inks = [ ramp(43, 39, 39), ...Array.from({
+    length: LEVELS
+  }, (_, i) => ramp(70 + 185 * i / (LEVELS - 1), 0, 0)) ], stamps = [];
+  let W = 0, H = 0, VH = 0, dpr = 1, cols = 0, rows = 0, heat = null, solid = [], rings = [], mouse = null, mouseOff = 0, raf = 0, last = 0;
+  let img = null, px = null, w = 0, h = 0;
+  const dot = (cx, cy, r, ink) => {
+    const qx = Math.round(cx * 2), qy = Math.round(cy * 2), n = Math.round(r * 8), key = n * 4 + (qx & 1) * 2 + (qy & 1);
+    let s = stamps[key];
+    if (!s) {
+      const R = Math.ceil(n / 8 + 1), S = R * 2 + 1, a = new Uint8Array(S * S);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) a[y * S + x] = 255 * clamp(n / 8 + .5 - Math.hypot(x - R - (qx & 1) / 2, y - R - (qy & 1) / 2));
+      s = stamps[key] = {
+        R: R,
+        S: S,
+        a: a
+      };
+    }
+    const x0 = (qx >> 1) - s.R, y0 = (qy >> 1) - s.R, xs = Math.max(0, -x0), xe = Math.min(s.S, w - x0), ye = Math.min(s.S, h - y0);
+    for (let y = Math.max(0, -y0); y < ye; y++) for (let x = xs, m = y * s.S + xs, p = (y0 + y) * w + x0 + xs; x < xe; x++,
+    m++, p++) {
+      const a = s.a[m];
+      if (!a) continue;
+      const v = ink[a];
+      if ((v & 255) > (px[p] & 255)) px[p] = v;
+    }
+  };
+  const size = () => {
+    W = layer.clientWidth;
+    H = layer.clientHeight;
+    VH = cv.clientHeight;
+    dpr = Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt(6e6 / (W * VH || 1))));
+    const nw = Math.max(1, Math.round(W * dpr)), nh = Math.max(1, Math.round(VH * dpr));
+    if (!img || w !== nw || h !== nh) {
+      w = cv.width = nw;
+      h = cv.height = nh;
+      img = g.createImageData(w, h);
+      px = new Uint32Array(img.data.buffer);
+    }
+    cols = Math.ceil(W / A) + 1;
+    rows = Math.ceil(H / B) + 1;
+    heat = new Float32Array(cols * rows);
+    cover();
+    kick();
+  };
+  const cover = () => {
+    const o = layer.getBoundingClientRect();
+    solid = cases.filter(c => !c.classList.contains("wait")).map(c => {
+      const r = c.getBoundingClientRect(), k = cardOf(c), x = r.left - o.left, y = r.top - o.top;
+      return [ x + 30, y + 30, x + k.offsetWidth - 30, y + k.offsetHeight - 30 ];
+    });
+  };
+  const draw = t => {
+    raf = 0;
+    const dt = Math.min(50, t - last || 16);
+    last = t;
+    const top0 = -layer.getBoundingClientRect().top;
+    if (top0 > H || top0 < -innerHeight) {
+      last = 0;
+      return;
+    }
+    const top = clamp(top0, 0, Math.max(0, H - VH)), drift = calm ? 0 : top * .42, cool = Math.pow(.955, dt / 16);
+    const off = Math.round(top * dpr);
+    let live = false;
+    px.fill(INK);
+    for (let y = 0, e = Math.min(h, Math.ceil(220 * dpr) - off); y < e; y++) px.fill((INK & 16777215 | Math.round(255 * (y + off) / (220 * dpr)) << 24) >>> 0, y * w, (y + 1) * w);
+    if (mouse) {
+      for (let j = Math.max(0, Math.floor((mouse.y - REACH) / B)), je = Math.min(rows - 1, (mouse.y + REACH) / B); j <= je; j++) for (let i = Math.max(0, Math.floor((mouse.x - REACH) / A) - 1), ie = Math.min(cols - 1, (mouse.x + REACH) / A); i <= ie; i++) {
+        const q = 1 - Math.hypot(i * A + (j & 1) * B - mouse.x, j * B - mouse.y) / REACH;
+        if (q > 0) {
+          const n = j * cols + i, v = Math.pow(q, 1.25);
+          if (v > heat[n]) heat[n] += (v - heat[n]) * .35;
+        }
+      }
+    }
+    rings = rings.filter(r => t - r.t < RING);
+    for (let j = Math.max(0, Math.floor(top / B) - 1), je = Math.min(rows - 1, Math.ceil((top + VH) / B)); j <= je; j++) {
+      const y = j * B, fade = clamp((y - 230) / 300), hide = solid.filter(b => y > b[1] && y < b[3]);
+      for (let i = 0; i < cols; i++) {
+        const x = i * A + (j & 1) * B, n = j * cols + i;
+        let k = heat[n] *= cool;
+        if (k < .012) k = heat[n] = 0;
+        if (k > .03) live = true;
+        if (hide.length && hide.some(b => x > b[0] && x < b[2])) continue;
+        for (const r of rings) {
+          const a = (t - r.t) / RING;
+          if (a < 0) continue;
+          const q = (Math.hypot(x - r.x, y - r.y) - (120 + Math.pow(a, .7) * 760)) / 58;
+          if (q > -2.4 && q < 2.4) k = Math.max(k, Math.exp(-q * q) * Math.pow(1 - a, 1.4) * .86);
+        }
+        const s = .5 + .5 * Math.cos((x * .42 + y * .9 - drift) / 118);
+        const r = (.95 + s * s * s * 3.3) * fade + k * 5 * (.22 + .78 * fade);
+        if (r > .3) dot(x * dpr, y * dpr - off, r * dpr, inks[k > .05 ? 1 + Math.min(LEVELS - 1, Math.floor(k * LEVELS)) : 0]);
+      }
+    }
+    g.putImageData(img, 0, 0);
+    if (live || mouse || rings.length) kick(); else last = 0;
+  };
+  const kick = () => {
+    if (!raf) raf = requestAnimationFrame(draw);
+  };
+  size();
+  addEventListener("scroll", kick, {
+    passive: true
+  });
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(size);
+    ro.observe(layer);
+    ro.observe(cv);
+  } else addEventListener("resize", size);
+  if (!calm) work.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const o = layer.getBoundingClientRect();
+    mouse = {
+      x: e.clientX - o.left,
+      y: e.clientY - o.top
+    };
+    kick();
+    clearTimeout(mouseOff);
+    mouseOff = setTimeout(() => {
+      mouse = null;
+    }, 90);
+  }, {
+    passive: true
+  });
+  if (calm || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  const M = 26, T = 760;
+  const cut = (c, delay) => {
+    const k = cardOf(c), w = k.offsetWidth, h = k.offsetHeight, left = k.offsetLeft, top = k.offsetTop;
+    const tilt = getComputedStyle(k).getPropertyValue("--tilt").trim() || "0deg", a = cases.indexOf(c) % 2 ? .36 : .64, b = 1 - a;
+    const p1 = `${a * 100}% -${M}px`, p2 = `${b * 100}% calc(100% + ${M}px)`, shut = `polygon(${p1},${p1},${p2},${p2})`;
+    const len = Math.hypot((a - b) * w, h), ux = (a - b) * w / len, uy = -h / len, nx = -uy, ny = ux, slide = Math.min(90, h * .17);
+    const at = (s, gap) => `rotate(${tilt}) translate(${(ux * s * slide + nx * gap).toFixed(1)}px,${(uy * s * slide + ny * gap).toFixed(1)}px)`;
+    const o = {
+      duration: T,
+      delay: delay,
+      fill: "both"
+    }, extra = [];
+    [ -1, 1 ].forEach(s => {
+      const half = k.cloneNode(true);
+      half.classList.add("half");
+      half.setAttribute("aria-hidden", "true");
+      half.querySelectorAll("img").forEach(i => {
+        i.loading = "eager";
+        i.decoding = "sync";
+      });
+      Object.assign(half.style, {
+        left: left + "px",
+        top: top + "px",
+        width: w + "px",
+        height: h + "px"
+      });
+      c.append(half);
+      extra.push(half);
+      const x = s < 0 ? `-${M}px` : `calc(100% + ${M}px)`, open = `polygon(${x} -${M}px,${p1},${p2},${x} calc(100% + ${M}px))`;
+      half.animate([ {
+        clipPath: shut,
+        offset: 0
+      }, {
+        clipPath: shut,
+        offset: .14,
+        easing: "cubic-bezier(.2,.8,.2,1)"
+      }, {
+        clipPath: open,
+        offset: .56
+      }, {
+        clipPath: open,
+        offset: 1
+      } ], o);
+      half.animate([ {
+        transform: at(s * 1.9, s * 4),
+        offset: 0,
+        easing: "cubic-bezier(.1,.7,.2,1)"
+      }, {
+        transform: at(s * .8, s * 7),
+        offset: .62,
+        easing: "cubic-bezier(.8,0,.3,1)"
+      }, {
+        transform: at(-s * .07, 0),
+        offset: .86,
+        easing: "ease-out"
+      }, {
+        transform: at(0, 0),
+        offset: 1
+      } ], o);
+    });
+    const line = document.createElement("span"), i = document.createElement("i");
+    line.className = "slash";
+    line.append(i);
+    Object.assign(line.style, {
+      left: left + w / 2 - 7 + "px",
+      top: top + h / 2 - len * .68 + "px",
+      height: len * 1.36 + "px",
+      transform: `rotate(calc(${tilt} + ${Math.atan2(ux, -uy)}rad))`
+    });
+    c.append(line);
+    extra.push(line);
+    const run = i.animate([ {
+      transform: "scale(1,0)",
+      offset: 0,
+      easing: "cubic-bezier(.5,0,.1,1)"
+    }, {
+      transform: "scale(1,1)",
+      offset: .2
+    }, {
+      transform: "scale(1.25,1)",
+      offset: .64,
+      easing: "ease-in"
+    }, {
+      transform: "scale(0,1)",
+      offset: .88
+    }, {
+      transform: "scale(0,1)",
+      offset: 1
+    } ], o);
+    const end = () => {
+      c.classList.remove("wait");
+      extra.forEach(e => e.remove());
+      cover();
+      kick();
+    };
+    run.onfinish = end;
+    run.oncancel = end;
+    setTimeout(() => {
+      const r = c.getBoundingClientRect(), l = layer.getBoundingClientRect();
+      rings.push({
+        x: r.left - l.left + w / 2,
+        y: r.top - l.top + h / 2,
+        t: performance.now()
+      });
+      kick();
+    }, delay + T * .84);
+  };
+  const loaded = c => Promise.race([ Promise.all([ ...c.querySelectorAll("img") ].map(i => i.complete ? 0 : new Promise(r => {
+    i.addEventListener("load", r);
+    i.addEventListener("error", r);
+  }))), new Promise(r => setTimeout(r, 900)) ]);
+  cases.forEach(c => c.classList.add("wait"));
+  cover();
+  const io = new IntersectionObserver(es => {
+    es.filter(e => e.isIntersecting).sort((a, b) => cases.indexOf(a.target) - cases.indexOf(b.target)).forEach((e, n) => {
+      io.unobserve(e.target);
+      loaded(e.target).then(() => cut(e.target, n * 150));
+    });
+  }, {
+    threshold: .2,
+    rootMargin: "0px 0px -7% 0px"
+  });
+  cases.forEach(c => io.observe(c));
 })();
 </script>
 </body>
