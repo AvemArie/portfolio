@@ -359,66 +359,91 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
   transform:rotate(8deg) scale(0); transition:transform .2s cubic-bezier(.3,1.8,.5,1);
 }
 .case:hover .open, .case:focus-visible .open{ transform:rotate(8deg) scale(1); }
-.viewer{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:clamp(10px, 3vw, 40px); }
+.viewer{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:36px; }
+@media (max-width: 759px), (max-height: 519px){ .viewer{ padding:30px 18px 20px 12px; } }
 .viewer[hidden]{ display:none !important; }
 .v-back{ position:absolute; inset:0; background:color-mix(in srgb, var(--ink) 93%, transparent); }
 .v-wipe{ position:absolute; top:-20%; bottom:-20%; left:0; width:60vw; background:var(--red); transform:translateX(-170%) skewX(-22deg); pointer-events:none; }
 .viewer.is-open .v-wipe{ animation:vwipe .6s cubic-bezier(.7,0,.2,1) forwards; }
 @keyframes vwipe{ to{ transform:translateX(260%) skewX(-22deg); } }
-.v-panel{
-  position:relative; width:min(1100px, 100%); flex:none; max-height:100%; overflow:auto;
-  display:flex; flex-direction:column; gap:14px;
-  background:var(--ink); border:6px solid var(--paper); box-shadow:12px 12px 0 var(--red);
-  padding:18px clamp(12px, 2.5vw, 28px) 18px;
-}
+.v-panel{ position:relative; flex:none; max-width:100%; background:var(--ink); border:6px solid var(--paper); box-shadow:12px 12px 0 var(--red); }
 .viewer.is-open .v-panel{ animation:vpanel .45s cubic-bezier(.2,1.4,.4,1) .12s both; }
 @keyframes vpanel{ 0%{ transform:translateX(90px) skewX(-10deg) rotate(2deg); opacity:0; } 100%{ transform:none; opacity:1; } }
-.v-head{ display:flex; align-items:center; gap:14px; }
-.v-no{ flex:none; font-weight:900; font-stretch:115%; font-size:.78rem; letter-spacing:.08em; background:var(--red); color:var(--ink); padding:4px 10px; transform:rotate(-3deg); }
-.v-head h2{ flex:1; min-width:0; font-family:var(--display); font-weight:400; font-size:clamp(1.3rem, 3.4vw, 2.1rem); line-height:1.05; text-transform:uppercase; text-wrap:balance; }
+.v-body{ position:relative; display:flex; width:100%; height:100%; }
+.top .v-body{ flex-direction:column; }
 .v-close{
-  flex:none; width:48px; height:48px; display:grid; place-items:center; cursor:pointer;
+  position:absolute; z-index:4; right:-24px; top:-24px; width:48px; height:48px; padding:0; display:grid; place-items:center; cursor:pointer;
   border:4px solid var(--paper); background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 var(--red);
-  transition:transform .12s ease, background .12s ease;
+  transition:transform .12s ease, background .12s ease, border-color .12s ease;
 }
 .v-close:hover{ background:var(--red); border-color:var(--red); transform:rotate(-8deg); }
-.v-desc{ color:var(--mute); max-width:72ch; }
-.v-desc p{ margin:0 0 .7em; }
+.v-stage{ position:relative; flex:none; display:flex; align-items:center; justify-content:center; background:#141212; overflow:hidden; }
+.v-pic{ display:flex; gap:10px; width:100%; height:100%; }
+.v-pic[hidden], .v-tslide[hidden]{ display:none; }
+.v-pic img{ display:block; flex:calc(var(--r, 1) * 10) 1 0; min-width:0; max-width:none; height:100%; object-fit:contain; }
+.side .v-stage{ background:var(--bg, #141212); transition:background-color .2s ease; }
+.side .v-pic.low img{ object-position:50% 100%; }
+.v-cut{ position:absolute; z-index:2; top:0; bottom:0; width:34px; background:var(--red); clip-path:polygon(0 0, 100% 0, 22% 100%, 0 100%); }
+.top .v-cut, .phone .v-cut{ display:none; }
+.v-cap{ position:relative; flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:30px 34px 28px 46px; }
+.v-head{ max-width:100%; min-width:0; }
+.v-no{ display:inline-block; font-weight:900; font-stretch:115%; font-size:.78rem; letter-spacing:.08em; background:var(--red); color:var(--ink); padding:4px 10px; transform:rotate(-3deg); }
+.v-head h2{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(1.7rem, 2.9vw, 2.7rem); line-height:1.04; text-transform:uppercase; text-wrap:balance; }
+.many .v-head h2{ font-size:clamp(1.35rem, 2vw, 1.8rem); }
+.v-sub{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.v-sub[hidden]{ display:none; }
+.v-group{ font-weight:900; font-stretch:115%; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:var(--gold); padding:4px 10px 3px; transform:rotate(-2deg); }
+.v-stitle{ margin:0; font-family:var(--display); font-weight:400; font-size:1.1rem; line-height:1.15; text-transform:uppercase; color:var(--paper); }
+.v-desc{ flex:0 1 auto; min-height:0; overflow-y:auto; padding-right:8px; color:var(--mute); scrollbar-width:thin; scrollbar-color:var(--red) #232020; }
+.v-desc[hidden]{ display:none; }
+.v-desc.more{ -webkit-mask-image:linear-gradient(#000 calc(100% - 40px), transparent); mask-image:linear-gradient(#000 calc(100% - 40px), transparent); }
+.v-desc p{ margin:0 0 .8em; }
 .v-desc p:last-child{ margin-bottom:0; }
-.v-desc.cols{ max-width:none; display:grid; grid-template-columns:1fr 1fr; column-gap:44px; }
-.v-stage{ position:relative; flex:none; display:flex; align-items:center; justify-content:center; min-height:min(40vh, 420px); padding:14px; background:#141212; border:3px solid #2A2626; overflow:hidden; }
-.v-stage.paper{ background:radial-gradient(ellipse at center, #4A4444 0%, #2A2626 50%, #141212 100%); }
-.v-stage img{ display:block; max-width:100%; width:auto; height:auto; max-height:max(220px, calc(100vh - 400px)); max-height:max(220px, calc(100dvh - 400px)); }
-.v-stage img[hidden], .v-tslide[hidden]{ display:none; }
-.v-tslide{ max-width:780px; max-height:100%; overflow:auto; padding:30px 70px; text-align:center; color:var(--text); font-size:1.12rem; line-height:1.7; }
+.many .v-desc{ font-size:.95rem; line-height:1.5; }
+.v-chips{ margin-top:auto; }
+.v-chips:empty{ display:none; }
+.v-tslide{ max-width:680px; max-height:100%; overflow:auto; padding:34px 44px; color:var(--text); font-size:1.08rem; line-height:1.65; }
 .v-tslide p{ margin:0 0 1em; }
 .v-tslide p:last-child{ margin:0; }
-.v-tslide.swap{ animation:swap .32s cubic-bezier(.2,1.3,.4,1); }
-.v-strip button.tb{ color:var(--text); font:800 .62rem/1.2 var(--body); letter-spacing:.06em; text-transform:uppercase; }
-.v-stage img.swap{ animation:swap .32s cubic-bezier(.2,1.3,.4,1); }
+.swap{ animation:swap .32s cubic-bezier(.2,1.3,.4,1); }
 @keyframes swap{ 0%{ transform:translateX(var(--dir, 40px)) skewX(-8deg); opacity:.25; } 100%{ transform:none; opacity:1; } }
+.v-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 10px; width:100%; min-width:0; margin-top:auto; }
+.v-chips:not(:empty) + .v-foot{ margin-top:0; }
+.v-foot[hidden]{ display:none; }
 .v-nav{
-  position:absolute; top:50%; z-index:2; width:52px; height:52px; margin-top:-26px;
-  display:grid; place-items:center; cursor:pointer;
-  border:4px solid var(--ink); background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 var(--red);
-  transition:transform .12s ease, background .12s ease;
+  flex:none; width:46px; height:46px; padding:0; display:grid; place-items:center; cursor:pointer;
+  border:4px solid var(--paper); background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 var(--red);
+  transition:transform .12s ease, background .12s ease, border-color .12s ease;
 }
-.v-nav:hover{ background:var(--red); transform:scale(1.08) rotate(-4deg); }
-.v-nav[hidden]{ display:none; }
-.v-prev{ left:12px; }
-.v-next{ right:12px; }
-.v-foot{ display:flex; align-items:center; gap:16px; }
-.v-sub{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:-4px; }
-.v-sub[hidden]{ display:none; }
-.v-group{ flex:none; font-weight:900; font-stretch:115%; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:var(--gold); padding:4px 10px 3px; transform:rotate(-2deg); }
-.v-stitle{ margin:0; font-family:var(--display); font-weight:400; font-size:clamp(1rem, 2.2vw, 1.3rem); line-height:1.15; text-transform:uppercase; color:var(--paper); }
-.v-strip button.gstart{ position:relative; margin-left:14px; }
-.v-strip button.gstart::before{ content:""; position:absolute; left:-12px; top:6px; bottom:6px; width:3px; background:var(--gold); }
-.v-count{ flex:none; font-family:var(--display); font-size:1.05rem; color:var(--gold); font-variant-numeric:tabular-nums; }
-.v-strip{ flex:1; min-width:0; display:flex; gap:8px; overflow-x:auto; padding:6px 2px 8px; }
-.v-strip button{ flex:none; width:84px; height:56px; padding:0; cursor:pointer; border:3px solid #3A3434; background:#141212; transition:transform .12s ease; }
+.v-nav:hover{ background:var(--red); border-color:var(--red); transform:scale(1.06) rotate(-4deg); }
+.v-count{ flex:none; margin-left:8px; font-family:var(--display); font-size:1.05rem; color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.v-strip{ position:relative; flex:1 1 100%; min-width:0; display:flex; gap:8px; overflow-x:auto; padding:6px 2px 8px; scrollbar-width:thin; scrollbar-color:#3A3434 transparent; }
+.v-strip button{ flex:none; width:72px; height:48px; padding:0; cursor:pointer; border:3px solid #3A3434; background:#141212; transition:transform .12s ease; }
 .v-strip button img{ width:100%; height:100%; object-fit:cover; display:block; }
 .v-strip button[aria-current="true"]{ border-color:var(--red); transform:rotate(-3deg) translateY(-2px); }
+.v-strip button.tb{ color:var(--text); font:800 .58rem/1.2 var(--body); letter-spacing:.05em; text-transform:uppercase; }
+.v-strip button.gstart{ position:relative; margin-left:14px; }
+.v-strip button.gstart::before{ content:""; position:absolute; left:-12px; top:6px; bottom:6px; width:3px; background:var(--gold); }
+.top .v-cap{ flex:none; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows:auto auto 1fr; align-items:start; gap:12px 44px; padding:22px 30px; border-top:6px solid var(--paper); }
+.top .v-head, .top .v-sub, .top .v-chips{ grid-column:1; }
+.top .v-head h2{ margin-top:12px; font-size:clamp(1.3rem, 2.3vw, 2rem); }
+.top .v-chips{ margin-top:0; }
+.top .v-desc{ grid-column:2; grid-row:1 / span 2; max-height:34vh; }
+.top .v-foot{ grid-column:2; grid-row:3; margin-top:0; flex-wrap:nowrap; }
+.top .v-strip{ flex:1 1 0; }
+.phone{ width:100%; max-height:100%; display:flex; flex-direction:column; box-shadow:8px 8px 0 var(--red); }
+.phone.many{ align-self:flex-start; }
+.phone .v-body{ display:block; height:auto; overflow-y:auto; overscroll-behavior:contain; }
+.phone .v-close{ right:-10px; top:-22px; width:46px; height:46px; }
+.phone .v-pic{ flex-direction:column; gap:8px; height:auto; }
+.phone .v-pic img{ flex:none; width:100%; height:auto; max-height:calc(100vh - 80px); }
+.phone .v-tslide{ max-height:none; padding:24px 20px; font-size:1rem; line-height:1.6; }
+.phone .v-cap{ padding:18px 16px 22px; border-top:6px solid var(--paper); }
+.phone .v-foot{ order:-1; flex-wrap:nowrap; margin:0; }
+.phone .v-strip{ flex:1 1 0; }
+.phone .v-head h2{ margin-top:12px; font-size:clamp(1.4rem, 6.6vw, 2rem); }
+.phone .v-desc{ overflow:visible; padding:0; }
+.phone .v-chips{ margin-top:4px; }
 body.locked{ overflow:hidden; }
 .zz{ height:28px; background:
   linear-gradient(135deg, var(--zz) 50%, transparent 50%),
@@ -796,12 +821,6 @@ html:not(.js) .t4-body{ grid-template-rows:1fr; }
   .tapes{ height:170px; }
   .track{ font-size:1.05rem; }
   .burst{ inset:-18px; }
-  .v-nav{ width:42px; height:42px; margin-top:-21px; }
-  .v-prev{ left:6px; } .v-next{ right:6px; }
-  .v-strip button{ width:64px; height:44px; }
-  .v-stage{ min-height:0; padding:8px; }
-  .v-tslide{ max-height:none !important; padding:16px 46px; font-size:1rem; line-height:1.6; }
-  .v-stage img{ max-height:max(200px, calc(100vh - 330px)); max-height:max(200px, calc(100dvh - 330px)); }
 }
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
@@ -1589,28 +1608,31 @@ document.documentElement.classList.add("js");
   <div class="v-back" data-close></div>
   <div class="v-wipe" aria-hidden="true"></div>
   <div class="v-panel">
-    <div class="v-head">
-      <span class="v-no" id="v-no"></span>
-      <h2 id="v-title"></h2>
-      <button class="v-close" type="button" data-close aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 L16 16 M16 2 L2 16" stroke="currentColor" stroke-width="4" fill="none"/></svg>
-      </button>
-    </div>
-    <div class="v-sub" id="v-sub" hidden><span class="v-group" id="v-group"></span><h3 class="v-stitle" id="v-stitle"></h3></div>
-    <div class="v-desc" id="v-desc"></div>
-    <div class="v-stage" id="v-stage">
-      <button class="v-nav v-prev" type="button" aria-label="Previous image">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 1 L3 9 L14 17 Z" fill="currentColor"/></svg>
-      </button>
-      <img id="v-img" alt="">
-      <div class="v-tslide" id="v-tslide" hidden></div>
-      <button class="v-nav v-next" type="button" aria-label="Next image">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1 L15 9 L4 17 Z" fill="currentColor"/></svg>
-      </button>
-    </div>
-    <div class="v-foot">
-      <span class="v-count" id="v-count"></span>
-      <div class="v-strip" id="v-strip"></div>
+    <button class="v-close" type="button" data-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 L16 16 M16 2 L2 16" stroke="currentColor" stroke-width="4" fill="none"/></svg>
+    </button>
+    <div class="v-body">
+      <div class="v-stage" id="v-stage">
+        <div class="v-pic" id="v-pic"></div>
+        <div class="v-tslide" id="v-tslide" hidden></div>
+      </div>
+      <i class="v-cut" aria-hidden="true"></i>
+      <div class="v-cap">
+        <div class="v-head"><span class="v-no" id="v-no"></span><h2 id="v-title"></h2></div>
+        <div class="v-sub" id="v-sub" hidden><span class="v-group" id="v-group"></span><h3 class="v-stitle" id="v-stitle"></h3></div>
+        <div class="v-desc" id="v-desc"></div>
+        <div class="chips v-chips" id="v-chips"></div>
+        <div class="v-foot" id="v-foot">
+          <button class="v-nav v-prev" type="button" aria-label="Previous image">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 1 L3 9 L14 17 Z" fill="currentColor"/></svg>
+          </button>
+          <button class="v-nav v-next" type="button" aria-label="Next image">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1 L15 9 L4 17 Z" fill="currentColor"/></svg>
+          </button>
+          <span class="v-count" id="v-count"></span>
+          <div class="v-strip" id="v-strip"></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1671,7 +1693,8 @@ document.documentElement.classList.add("js");
     no: "FILE 01",
     title: "YouTube thumbnails",
     desc: "Client work for Ukrainian streamers. Aggressive, bright designs built to grab attention and get the click: bold type and a big face as the focal point.",
-    imgs: [ [ "work/thumb-1.jpg", "Thumbnail for a streamer Battle Cup tournament" ], [ "work/thumb-2.jpg", "Thumbnail for a Dota 2 patch review with before and after map" ], [ "work/thumb-3.jpg", "Thumbnail for a Ukrainian mafia show with guest streamers" ], [ "work/thumb-4.jpg", "Thumbnail for a rap battle between two streamers" ] ]
+    imgs: [ [ "work/thumb-1.jpg", "Thumbnail for a streamer Battle Cup tournament" ], [ "work/thumb-2.jpg", "Thumbnail for a Dota 2 patch review with before and after map" ], [ "work/thumb-3.jpg", "Thumbnail for a Ukrainian mafia show with guest streamers" ], [ "work/thumb-4.jpg", "Thumbnail for a rap battle between two streamers" ] ],
+    ratio: [ 1.7778, 1.7778, 1.7778, 1.7778 ]
   }, {
     no: "FILE 02",
     title: "Pacific Calm brand identity",
@@ -1691,105 +1714,105 @@ document.documentElement.classList.add("js");
       m3: "Logo and brand identity for Pacific Calm, a high-end health club & spa on the US West Coast. Here the logo is shown in use: on skin care products.",
       br: "Client brief: Pacific Calm, a high-end lifestyle gym, health club & spa on the Pacific west coast of the United States. Target audience: mostly women. They offer exercise classes, yoga, spa services, a pool and sauna area and a lot of water-based services. The client wants the logo to show that their services help to reduce stress. It should not have masculine qualities, and people should not see the club as just a spa. Something simple: waves, water. A logo with the tagline “Love. Yourself. Healthy.” and a version without it, plus a mark that can be used alone on products.\n\nOn the next slides you can see the whole process, from the first sketches to the final logo."
     },
-    imgs: [ [ "work/pc-10.jpg", "Business card mockup", "m1", "Business cards", "Mockups" ], [ "work/pc-11.jpg", "Water bottle mockup", "m2", "Water bottle", "Mockups" ], [ "work/pc-12.jpg", "Hand cream and body lotion mockup", "m3", "Skin care", "Mockups" ], [ "", "Client brief for Pacific Calm", "br", "Client brief", "Early concept development" ], [ "work/pc-01.jpg", "Mind map of the brief and pencil sketches of the mark", "s1", "Brainstorm & raw sketches", "Early concept development" ], [ "work/pc-02.jpg", "Moodboard: spa, beach, yoga and water", "s2", "Moodboard", "Early concept development" ], [ "work/pc-03.jpg", "Digital drafts of the wave mark", "s3", "Mark drafts", "Creating logo" ], [ "work/pc-04.jpg", "Typography draft with notes", "s4", "Typography drafts", "Creating logo" ], [ "work/pc-05.jpg", "Putting the logo together: mark and wordmark in color and black", "s5", "Building the logo", "Creating logo" ], [ "work/pc-06.jpg", "Three typefaces compared, logo finalised", "s6", "Choosing the typeface", "Creating logo" ], [ "work/pc-07.jpg", "Final logo: primary, horizontal, mark alone and one-color stamp", "s7", "Final logo", "Presentation" ], [ "work/pc-09.jpg", "Color palette, typography and small sizes", "c", "Info page: about color choice", "Presentation" ], [ "work/pc-08.jpg", "Business card development on dark blue and on sand", "b", "Business card drafts", "Bonus" ] ]
+    imgs: [ [ "work/pc-10.jpg", "Business card mockup", "m1", "Business cards", "Mockups" ], [ "work/pc-11.jpg", "Water bottle mockup", "m2", "Water bottle", "Mockups" ], [ "work/pc-12.jpg", "Hand cream and body lotion mockup", "m3", "Skin care", "Mockups" ], [ "", "Client brief for Pacific Calm", "br", "Client brief", "Early concept development" ], [ "work/pc-01.jpg", "Mind map of the brief and pencil sketches of the mark", "s1", "Brainstorm & raw sketches", "Early concept development" ], [ "work/pc-02.jpg", "Moodboard: spa, beach, yoga and water", "s2", "Moodboard", "Early concept development" ], [ "work/pc-03.jpg", "Digital drafts of the wave mark", "s3", "Mark drafts", "Creating logo" ], [ "work/pc-04.jpg", "Typography draft with notes", "s4", "Typography drafts", "Creating logo" ], [ "work/pc-05.jpg", "Putting the logo together: mark and wordmark in color and black", "s5", "Building the logo", "Creating logo" ], [ "work/pc-06.jpg", "Three typefaces compared, logo finalised", "s6", "Choosing the typeface", "Creating logo" ], [ "work/pc-07.jpg", "Final logo: primary, horizontal, mark alone and one-color stamp", "s7", "Final logo", "Presentation" ], [ "work/pc-09.jpg", "Color palette, typography and small sizes", "c", "Info page: about color choice", "Presentation" ], [ "work/pc-08.jpg", "Business card development on dark blue and on sand", "b", "Business card drafts", "Bonus" ] ],
+    bg: [ "#E5E6FF", "linear-gradient(90deg, #8584A3, #8B8AA9, #9190AF, #9594B3, #9996B5)", "#E2E0FE", "", "", "", "#FFF", "#FFF", "#FFF", "#FFF", "#EBF0F4", "#FFF", "" ],
+    low: 3,
+    ratio: [ 1.5, 1.5, 1.5, 0, 1.6484, 1.2885, 1.0883, 1.1487, 1.2262, 1.1897, 1.4207, 1.5038, 2.2642 ]
   }, {
     no: "FILE 03",
     title: "Key of the Elden Castle",
     desc: "Cover for a fantasy novel. A key-shaped mask hints at the title, the mood stays dark and mysterious, and a bright title in a playful display font stands out against the gloomy background for a fairy-tale feel.",
-    imgs: [ [ "work/book-elden-castle.jpg", "Book cover, Key of the Elden Castle" ] ]
+    imgs: [ [ "work/book-elden-castle.jpg", "Book cover, Key of the Elden Castle" ] ],
+    ratio: [ .7067 ]
   }, {
     no: "FILE 04",
     title: "Travelio landing page",
     desc: "Hero section for a travel agency. A minimal layout and warm colors that bring to mind travel, holidays and the sea, with a classic serif and sans-serif type pairing.",
-    imgs: [ [ "work/landing-travelio.jpg?v=2", "Travelio landing page hero" ] ]
+    imgs: [ [ "work/landing-travelio.jpg?v=2", "Travelio landing page hero" ] ],
+    ratio: [ 1.4062 ]
   }, {
     no: "FILE 05",
     title: "Stunning Nature magazine",
     desc: "Cover and a two-page spread for a magazine about rare natural phenomena. A split-complementary palette, plum with yellow and green, carries from the cover into the pages. Playfair Display sets the headlines, Source Sans 3 keeps the long text easy to read, and both pages share one two-column grid: a calm left page with a full-height photo, and a livelier right page with a pull quote and a key figure.",
-    imgs: [ [ "work/magazine-cover.jpg?v=3", "Magazine cover with volcanic lightning" ], [ "work/magazine-spread.jpg?v=2", "Two-page spread about moonbows and Catatumbo lightning" ] ]
+    imgs: [ [ [ "work/magazine-cover.jpg?v=3", "work/magazine-spread.jpg?v=2" ], [ "Magazine cover with volcanic lightning", "Two-page spread about moonbows and Catatumbo lightning" ] ] ],
+    ratio: [ [ .7067, 1.4133 ] ]
   }, {
     no: "FILE 06",
     title: "Halloween party poster",
     desc: "A clean-looking poster with a clear hierarchy and a classic pair of complementary colors: orange and purple. The title uses a typical Halloween display font that sets the right playful tone, and it is paired with a font of the opposite mood: a restrained, organized, even slightly office-like sans serif. It makes all the necessary information easy to read and get across to the viewer. Still, I wanted something in between a fully professional and a casual poster, so I added a third, playful handwritten font for the line “Welcome to the party”. It works as a bridge, reminding you that this is a celebration and a party.",
-    imgs: [ [ "work/poster-halloween.jpg?v=2", "Happy Halloween party poster" ] ]
+    imgs: [ [ "work/poster-halloween.jpg?v=2", "Happy Halloween party poster" ] ],
+    ratio: [ .7059 ]
   } ];
   const V = document.querySelector(".viewer");
-  const vImg = document.getElementById("v-img");
-  const vStrip = document.getElementById("v-strip");
-  const vStage = document.getElementById("v-stage");
+  const $v = id => document.getElementById("v-" + id);
+  const vPanel = V.querySelector(".v-panel"), vBody = V.querySelector(".v-body"), vCap = V.querySelector(".v-cap"), vCut = V.querySelector(".v-cut");
+  const vStage = $v("stage"), vPic = $v("pic"), vText = $v("tslide"), vStrip = $v("strip"), vDesc = $v("desc"), vTitle = $v("title");
   const prevBtn = V.querySelector(".v-prev"), nextBtn = V.querySelector(".v-next");
   let cur = null, idx = 0, opener = null;
-  const vDesc = document.getElementById("v-desc");
   const paras = t => t.trim().split("\n\n").map(x => {
     const p = document.createElement("p");
     p.textContent = x;
     return p;
   });
-  const splitText = t => {
-    let best = null;
-    for (const m of t.matchAll(/[.!?][”"’)]?(\s+)(?=[A-Z“"])/g)) {
-      const at = m.index + m[0].length, cost = Math.max(at, t.length - at) / t.length + (m[1].includes("\n") ? 0 : .05);
-      if (!best || cost < best.cost) best = {
-        at: at,
-        cost: cost
-      };
-    }
-    return best && best.cost < .75 ? [ t.slice(0, best.at), t.slice(best.at) ] : null;
-  };
-  const wideDesc = matchMedia("(min-width: 1000px)");
-  const setDesc = (t, again) => {
-    vDesc.hidden = !t;
-    if (vDesc.dataset.t === t && !again) return;
-    vDesc.dataset.t = t;
-    const halves = wideDesc.matches && t.length > 320 ? splitText(t) : null;
-    vDesc.classList.toggle("cols", !!halves);
-    vDesc.replaceChildren(...halves ? halves.map(h => {
-      const d = document.createElement("div");
-      d.append(...paras(h));
-      return d;
-    }) : paras(t));
-    if (typeof fitViewer === "function" && !V.hidden) fitViewer();
-  };
-  wideDesc.addEventListener("change", () => {
-    if (vDesc.dataset.t) setDesc(vDesc.dataset.t, true);
+  const fade = () => vDesc.classList.toggle("more", vDesc.scrollHeight - vDesc.clientHeight - vDesc.scrollTop > 6 && !vPanel.classList.contains("phone"));
+  vDesc.addEventListener("scroll", fade, {
+    passive: true
   });
-  const cache = new Map;
-  const load = src => {
-    if (!cache.has(src)) {
-      const x = new Image;
-      x.src = src;
-      cache.set(src, (x.decode ? x.decode() : Promise.resolve()).catch(() => {}));
+  const setText = k => {
+    const item = cur.imgs[k], t = !cur.texts ? cur.desc : item[0] ? cur.texts[item[2]] || "" : "";
+    vDesc.hidden = !t;
+    vDesc.replaceChildren(...paras(t));
+    vDesc.scrollTop = 0;
+    $v("sub").hidden = !item[3];
+    if (item[3]) {
+      const groups = [ ...new Set(cur.imgs.map(x => x[4])) ];
+      $v("group").textContent = String(groups.indexOf(item[4]) + 1).padStart(2, "0") + " · " + item[4];
+      $v("stitle").textContent = item[3];
     }
-    return cache.get(src);
   };
+  const cache = new Map;
+  const load = src => Promise.all([].concat(src || []).map(u => {
+    if (!cache.has(u)) {
+      const x = new Image;
+      x.src = u;
+      cache.set(u, (x.decode ? x.decode() : Promise.resolve()).catch(() => {}));
+    }
+    return cache.get(u);
+  }));
   let swapTicket = 0;
   const showImg = (n, dir) => {
     const list = cur.imgs;
     idx = (n + list.length) % list.length;
-    const item = list[idx], ticket = ++swapTicket, owner = cur;
-    const tSlide = !item[0], vT = document.getElementById("v-tslide");
-    if (cur.texts) setDesc(tSlide ? "" : cur.texts[item[2]] || item[2]);
-    const sub = document.getElementById("v-sub");
-    sub.hidden = !item[3];
-    if (item[3]) {
-      const groups = [ ...new Set(list.map(x => x[4])) ];
-      document.getElementById("v-group").textContent = String(groups.indexOf(item[4]) + 1).padStart(2, "0") + " · " + item[4];
-      document.getElementById("v-stitle").textContent = item[3];
-    }
-    document.getElementById("v-count").textContent = idx + 1 + " / " + list.length;
-    vStrip.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
-    (tSlide ? Promise.resolve() : load(item[0])).then(() => {
+    const item = list[idx], ticket = ++swapTicket, owner = cur, tSlide = !item[0], ratio = [].concat(cur.ratio[idx]);
+    setText(idx);
+    fade();
+    $v("count").textContent = idx + 1 + " / " + list.length;
+    vStrip.querySelectorAll("button").forEach((b, i) => {
+      b.setAttribute("aria-current", i === idx ? "true" : "false");
+      if (i === idx) vStrip.scrollTo({
+        left: b.offsetLeft - (vStrip.clientWidth - b.offsetWidth) / 2,
+        behavior: "smooth"
+      });
+    });
+    load(item[0]).then(() => {
       if (ticket !== swapTicket || owner !== cur) return;
-      vImg.hidden = tSlide;
-      vT.hidden = !tSlide;
-      const el = tSlide ? vT : vImg;
-      if (tSlide) vT.replaceChildren(...(cur.texts[item[2]] || "").split("\n\n").map(x => {
-        const p = document.createElement("p");
-        p.textContent = x;
-        return p;
-      })); else {
-        vImg.src = item[0];
-        vImg.alt = item[1];
+      vPic.hidden = tSlide;
+      vText.hidden = !tSlide;
+      const el = tSlide ? vText : vPic, bg = cur.bg && cur.bg[idx];
+      if (bg) vStage.style.setProperty("--bg", bg); else vStage.style.removeProperty("--bg");
+      vPic.classList.toggle("low", idx < (cur.low || 0));
+      if (tSlide) {
+        vText.replaceChildren(...paras(cur.texts[item[2]] || ""));
+        vText.scrollTop = 0;
+      } else {
+        const alts = [].concat(item[1]);
+        vPic.replaceChildren(...[].concat(item[0]).map((u, i) => {
+          const x = document.createElement("img");
+          x.src = u;
+          x.alt = alts[i];
+          x.style.setProperty("--r", ratio[i]);
+          return x;
+        }));
       }
       el.style.setProperty("--dir", (dir || 1) * 40 + "px");
       el.classList.remove("swap");
@@ -1798,15 +1821,68 @@ document.documentElement.classList.add("js");
       if (list.length > 1) [ list[(idx + 1) % list.length][0], list[(idx - 1 + list.length) % list.length][0] ].forEach(x => x && load(x));
     });
   };
+  const GAP = 10, sum = a => a.reduce((m, n) => m + n, 0);
+  const wOf = (h, r) => h * sum(r) + GAP * (r.length - 1), hOf = (w, r) => (w - GAP * (r.length - 1)) / sum(r);
+  const layout = () => {
+    if (V.hidden) return;
+    const W = V.clientWidth, H = V.clientHeight, phone = W < 760 || H < 520, many = cur.imgs.length > 1;
+    const mode = m => {
+      vPanel.className = "v-panel " + m + (many ? " many" : "");
+    };
+    [ vPanel, vStage ].forEach(e => {
+      e.style.width = e.style.height = "";
+    });
+    vTitle.style.fontSize = "";
+    if (phone) mode("phone"); else {
+      const maxW = Math.min(1280, W - 110), maxH = Math.min(900, H - 72), col = Math.round(Math.min(440, Math.max(340, maxW * .34)));
+      const rs = cur.ratio.filter(Boolean).map(r => [].concat(r));
+      const area = a => sum(a.map(x => x[0] * x[1])), most = (a, i) => Math.round(Math.max(...a.map(x => x[i])));
+      const side = rs.map(r => {
+        const w = Math.min(maxW - col, wOf(maxH, r));
+        return [ w, hOf(w, r) ];
+      });
+      mode("top");
+      vStage.style.height = "0px";
+      let top, topW = maxW;
+      for (let n = 0; n < 3; n++) {
+        vPanel.style.width = topW + 12 + "px";
+        const capH = Math.max(...cur.imgs.map((x, k) => {
+          setText(k);
+          return vCap.offsetHeight;
+        }));
+        top = rs.map(r => {
+          const w = Math.min(maxW, wOf(Math.max(160, maxH - capH), r));
+          return [ w, hOf(w, r) ];
+        });
+        topW = Math.max(most(top, 0), Math.min(maxW, 680));
+      }
+      setText(idx);
+      if (area(side) >= area(top) * .94) {
+        const w = most(side, 0), h = Math.max(most(side, 1), Math.min(maxH, 520));
+        mode("side");
+        vPanel.style.width = w + col + 12 + "px";
+        vPanel.style.height = h + 12 + "px";
+        vStage.style.width = w + "px";
+        vStage.style.height = h + "px";
+        vCut.style.left = w + "px";
+      } else {
+        vPanel.style.width = topW + 12 + "px";
+        vStage.style.height = most(top, 1) + "px";
+      }
+    }
+    for (let f = parseFloat(getComputedStyle(vTitle).fontSize); vTitle.scrollWidth > vTitle.clientWidth + 1 && f > 18; ) vTitle.style.fontSize = (f -= 2) + "px";
+    fade();
+  };
+  addEventListener("resize", layout);
   const openCase = (i, from) => {
     cur = CASES[i];
+    idx = 0;
     opener = from;
-    document.getElementById("v-no").textContent = cur.no;
-    document.getElementById("v-title").textContent = cur.title;
-    setDesc(cur.desc || (cur.imgs[0][0] ? cur.texts[cur.imgs[0][2]] : ""));
-    vStage.classList.toggle("paper", !!cur.paper);
+    $v("no").textContent = cur.no;
+    vTitle.textContent = cur.title;
+    $v("chips").replaceChildren(...cur.texts ? [] : [ ...from.querySelectorAll(".chips span") ].map(x => x.cloneNode(true)));
     const many = cur.imgs.length > 1;
-    prevBtn.hidden = nextBtn.hidden = !many;
+    $v("foot").hidden = !many;
     vStrip.innerHTML = "";
     if (many) cur.imgs.forEach((im, k) => {
       const b = document.createElement("button");
@@ -1832,33 +1908,20 @@ document.documentElement.classList.add("js");
       b.addEventListener("click", () => showImg(k, k > idx ? 1 : -1));
       vStrip.appendChild(b);
     });
+    vPic.replaceChildren();
+    vText.hidden = true;
+    vBody.scrollTop = 0;
     V.hidden = false;
     V.classList.remove("is-open");
     void V.offsetWidth;
     V.classList.add("is-open");
     document.body.classList.add("locked");
+    layout();
     showImg(0, 1);
-    fitViewer();
     V.querySelector(".v-close").focus({
       preventScroll: true
     });
   };
-  const vPanel = V.querySelector(".v-panel"), stageMin = getComputedStyle(vStage).minHeight;
-  const fitViewer = () => {
-    if (V.hidden) return;
-    vImg.style.maxHeight = "";
-    vStage.style.minHeight = "";
-    const cv = getComputedStyle(V), cs = getComputedStyle(vStage), cp = getComputedStyle(vPanel);
-    const room = V.clientHeight - parseFloat(cv.paddingTop) - parseFloat(cv.paddingBottom) - parseFloat(cp.borderTopWidth) - parseFloat(cp.borderBottomWidth);
-    const other = vPanel.scrollHeight - vStage.offsetHeight;
-    const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
-    const floor = innerWidth < 1e3 ? innerHeight * .55 : 260;
-    const h = Math.floor(Math.max(floor, room - other - pad - 1));
-    vImg.style.maxHeight = h + "px";
-    document.getElementById("v-tslide").style.maxHeight = h + "px";
-    vStage.style.minHeight = "min(" + stageMin + ", " + (h + pad) + "px)";
-  };
-  addEventListener("resize", fitViewer);
   const closeCase = () => {
     V.hidden = true;
     V.classList.remove("is-open");
@@ -1872,7 +1935,7 @@ document.documentElement.classList.add("js");
     const c = CASES[+a.dataset.case];
     if (!c || warm.has(c)) return;
     warm.add(c);
-    c.imgs.slice(0, 3).forEach(im => im[0] && load(im[0]));
+    c.imgs.slice(0, 3).forEach(im => load(im[0]));
   })));
   document.querySelectorAll("[data-case]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
@@ -1884,7 +1947,7 @@ document.documentElement.classList.add("js");
   document.addEventListener("keydown", e => {
     if (V.hidden) return;
     if (e.key === "Escape") closeCase(); else if (e.key === "ArrowRight" && cur.imgs.length > 1) showImg(idx + 1, 1); else if (e.key === "ArrowLeft" && cur.imgs.length > 1) showImg(idx - 1, -1); else if (e.key === "Tab") {
-      const f = [ ...V.querySelectorAll("button:not([hidden])") ];
+      const f = [ ...V.querySelectorAll("button") ].filter(b => b.offsetParent);
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
