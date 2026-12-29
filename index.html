@@ -291,10 +291,9 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
   background:var(--shadow); border:6px solid var(--paper);
   box-shadow:10px 10px 0 var(--red);
   transform:rotate(var(--tilt, 0deg));
-  transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s ease;
+  transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s ease, background-color .12s ease, border-color .12s ease;
 }
 .case.red .card{ background:var(--red); border-color:var(--ink); box-shadow:10px 10px 0 var(--paper); }
-.case:hover .card, .case:focus-visible .card{ transform:rotate(0) scale(1.03); box-shadow:14px 14px 0 var(--red); }
 .case:hover .burst, .case:focus-visible .burst{ transform:scale(1) rotate(0); }
 .case.wait .card, .case.wait .burst, .case.wait .open{ visibility:hidden; }
 .case.wait .half{ position:absolute; z-index:2; margin:0; visibility:visible; pointer-events:none; }
@@ -346,6 +345,12 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
   font-weight:800; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
   border:2px solid currentColor; padding:2px 8px;
 }
+.case:hover .card, .case:focus-visible .card{ transform:rotate(0) scale(1.03); background:var(--red); border-color:var(--red); box-shadow:14px 14px 0 var(--paper); }
+.case:hover .burst, .case:focus-visible .burst{ background:var(--paper); }
+.case:hover .cover, .case:focus-visible .cover{ border-color:var(--red); }
+.case:hover .c-book, .case:focus-visible .c-book{ background:repeating-linear-gradient(-45deg, #141212 0 16px, #1C1919 16px 32px); }
+.case:hover .case-no, .case:hover .meta h3, .case:hover .meta p, .case:hover .chips,
+.case:focus-visible .case-no, .case:focus-visible .meta h3, .case:focus-visible .meta p, .case:focus-visible .chips{ color:var(--ink); }
 .open{
   position:absolute; z-index:4; right:-14px; top:-14px;
   font-family:var(--display); font-size:.9rem;
