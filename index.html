@@ -294,7 +294,7 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
   transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s ease;
 }
 .case.red .card{ background:var(--red); border-color:var(--ink); box-shadow:10px 10px 0 var(--paper); }
-.case:hover .card, .case:focus-visible .card{ transform:rotate(0) scale(1.03); box-shadow:14px 14px 0 var(--ink); }
+.case:hover .card, .case:focus-visible .card{ transform:rotate(0) scale(1.03); box-shadow:14px 14px 0 var(--red); }
 .case:hover .burst, .case:focus-visible .burst{ transform:scale(1) rotate(0); }
 .case.wait .card, .case.wait .burst, .case.wait .open{ visibility:hidden; }
 .case.wait .half{ position:absolute; z-index:2; margin:0; visibility:visible; pointer-events:none; }
@@ -2098,6 +2098,12 @@ document.documentElement.classList.add("js");
       return `<b style="--s:${size.toFixed(1)}px;--c:${pal[k % 2]};--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--r:${(Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 60) | 0}deg;--dl:${(Math.random() * .06).toFixed(3)}s"></b>`;
     }).join("");
     document.body.appendChild(z);
+    document.dispatchEvent(new CustomEvent("zap", {
+      detail: {
+        x: e.clientX,
+        y: e.clientY
+      }
+    }));
     setTimeout(() => z.remove(), 650);
   };
   let tap = null;
@@ -2310,7 +2316,7 @@ document.documentElement.classList.add("js");
   const cases = [ ...work.querySelectorAll(".case") ], cardOf = c => c.querySelector(".card");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const A = 20, B = A / 2, LEVELS = 7, RING = 1150, REACH = 150;
+  const A = 20, B = A / 2, LEVELS = 7, RING = 1150, REACH = 150, HOLE = 800;
   const INK = 4278848010, ramp = (r, gr, b) => Uint32Array.from({
     length: 256
   }, (_, a) => {
@@ -2319,8 +2325,11 @@ document.documentElement.classList.add("js");
   });
   const inks = [ ramp(43, 39, 39), ...Array.from({
     length: LEVELS
-  }, (_, i) => ramp(70 + 185 * i / (LEVELS - 1), 0, 0)) ], stamps = [];
-  let W = 0, H = 0, VH = 0, dpr = 1, cols = 0, rows = 0, heat = null, solid = [], rings = [], mouse = null, mouseOff = 0, raf = 0, last = 0;
+  }, (_, i) => {
+    const c = 48 + 44 * i / (LEVELS - 1);
+    return ramp(c, c - 5, c - 5);
+  }) ], stamps = [];
+  let W = 0, H = 0, VH = 0, dpr = 1, cols = 0, rows = 0, heat = null, solid = [], rings = [], holes = [], mouse = null, mouseOff = 0, raf = 0, last = 0;
   let img = null, px = null, w = 0, h = 0;
   const dot = (cx, cy, r, ink) => {
     const qx = Math.round(cx * 2), qy = Math.round(cy * 2), n = Math.round(r * 8), key = n * 4 + (qx & 1) * 2 + (qy & 1);
@@ -2392,6 +2401,7 @@ document.documentElement.classList.add("js");
       }
     }
     rings = rings.filter(r => t - r.t < RING);
+    holes = holes.filter(o => t - o.t < HOLE);
     for (let j = Math.max(0, Math.floor(top / B) - 1), je = Math.min(rows - 1, Math.ceil((top + VH) / B)); j <= je; j++) {
       const y = j * B, fade = clamp((y - 230) / 300), hide = solid.filter(b => y > b[1] && y < b[3]);
       for (let i = 0; i < cols; i++) {
@@ -2407,12 +2417,16 @@ document.documentElement.classList.add("js");
           if (q > -2.4 && q < 2.4) k = Math.max(k, Math.exp(-q * q) * Math.pow(1 - a, 1.4) * .86);
         }
         const s = .5 + .5 * Math.cos((x * .42 + y * .9 - drift) / 118);
-        const r = (.95 + s * s * s * 3.3) * fade + k * 5 * (.22 + .78 * fade);
+        let r = (.95 + s * s * s * 3.3) * fade + k * 3.6 * (.22 + .78 * fade);
+        for (const o of holes) {
+          const a = t - o.t;
+          r *= 1 - clamp((104 - Math.hypot(x - o.x, y - o.y)) / 34) * clamp(a / 60) * clamp((HOLE - a) / 320);
+        }
         if (r > .3) dot(x * dpr, y * dpr - off, r * dpr, inks[k > .05 ? 1 + Math.min(LEVELS - 1, Math.floor(k * LEVELS)) : 0]);
       }
     }
     g.putImageData(img, 0, 0);
-    if (live || mouse || rings.length) kick(); else last = 0;
+    if (live || mouse || rings.length || holes.length) kick(); else last = 0;
   };
   const kick = () => {
     if (!raf) raf = requestAnimationFrame(draw);
@@ -2440,6 +2454,17 @@ document.documentElement.classList.add("js");
     }, 90);
   }, {
     passive: true
+  });
+  document.addEventListener("zap", e => {
+    const o = layer.getBoundingClientRect(), x = e.detail.x - o.left, y = e.detail.y - o.top;
+    if (y > 0 && y < H) {
+      holes.push({
+        x: x,
+        y: y,
+        t: performance.now()
+      });
+      kick();
+    }
   });
   if (calm || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
   const M = 26, T = 760;
