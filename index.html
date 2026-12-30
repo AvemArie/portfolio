@@ -378,7 +378,7 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 }
 .v-close:hover{ background:var(--red); border-color:var(--red); transform:rotate(-8deg); }
 .v-stage{ position:relative; flex:none; display:flex; align-items:center; justify-content:center; background:#141212; overflow:hidden; }
-.v-pic{ display:flex; gap:10px; width:100%; height:100%; }
+.v-pic{ display:flex; width:100%; height:100%; }
 .v-pic[hidden], .v-tslide[hidden]{ display:none; }
 .v-pic img{ display:block; flex:calc(var(--r, 1) * 10) 1 0; min-width:0; max-width:none; height:100%; object-fit:contain; }
 .side .v-stage{ background:var(--bg, #141212); transition:background-color .2s ease; }
@@ -389,7 +389,8 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 .v-head{ max-width:100%; min-width:0; }
 .v-no{ display:inline-block; font-weight:900; font-stretch:115%; font-size:.78rem; letter-spacing:.08em; background:var(--red); color:var(--ink); padding:4px 10px; transform:rotate(-3deg); }
 .v-head h2{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(1.7rem, 2.9vw, 2.7rem); line-height:1.04; text-transform:uppercase; text-wrap:balance; }
-.many .v-head h2{ font-size:clamp(1.35rem, 2vw, 1.8rem); }
+.many .v-head h2{ font-size:1.42rem; }
+.side.many .v-cap{ gap:12px; padding-block:24px 22px; }
 .v-sub{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
 .v-sub[hidden]{ display:none; }
 .v-group{ font-weight:900; font-stretch:115%; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:var(--gold); padding:4px 10px 3px; transform:rotate(-2deg); }
@@ -435,7 +436,7 @@ h1::selection, h1 *::selection, h2::selection, h2 *::selection{ background:trans
 .phone.many{ align-self:flex-start; }
 .phone .v-body{ display:block; height:auto; overflow-y:auto; overscroll-behavior:contain; }
 .phone .v-close{ right:-10px; top:-22px; width:46px; height:46px; }
-.phone .v-pic{ flex-direction:column; gap:8px; height:auto; }
+.phone .v-pic{ flex-direction:column; height:auto; }
 .phone .v-pic img{ flex:none; width:100%; height:auto; max-height:calc(100vh - 80px); }
 .phone .v-tslide{ max-height:none; padding:24px 20px; font-size:1rem; line-height:1.6; }
 .phone .v-cap{ padding:18px 16px 22px; border-top:6px solid var(--paper); }
@@ -1717,6 +1718,7 @@ document.documentElement.classList.add("js");
     imgs: [ [ "work/pc-10.jpg", "Business card mockup", "m1", "Business cards", "Mockups" ], [ "work/pc-11.jpg", "Water bottle mockup", "m2", "Water bottle", "Mockups" ], [ "work/pc-12.jpg", "Hand cream and body lotion mockup", "m3", "Skin care", "Mockups" ], [ "", "Client brief for Pacific Calm", "br", "Client brief", "Early concept development" ], [ "work/pc-01.jpg", "Mind map of the brief and pencil sketches of the mark", "s1", "Brainstorm & raw sketches", "Early concept development" ], [ "work/pc-02.jpg", "Moodboard: spa, beach, yoga and water", "s2", "Moodboard", "Early concept development" ], [ "work/pc-03.jpg", "Digital drafts of the wave mark", "s3", "Mark drafts", "Creating logo" ], [ "work/pc-04.jpg", "Typography draft with notes", "s4", "Typography drafts", "Creating logo" ], [ "work/pc-05.jpg", "Putting the logo together: mark and wordmark in color and black", "s5", "Building the logo", "Creating logo" ], [ "work/pc-06.jpg", "Three typefaces compared, logo finalised", "s6", "Choosing the typeface", "Creating logo" ], [ "work/pc-07.jpg", "Final logo: primary, horizontal, mark alone and one-color stamp", "s7", "Final logo", "Presentation" ], [ "work/pc-09.jpg", "Color palette, typography and small sizes", "c", "Info page: about color choice", "Presentation" ], [ "work/pc-08.jpg", "Business card development on dark blue and on sand", "b", "Business card drafts", "Bonus" ] ],
     bg: [ "#E5E6FF", "linear-gradient(90deg, #8584A3, #8B8AA9, #9190AF, #9594B3, #9996B5)", "#E2E0FE", "", "", "", "#FFF", "#FFF", "#FFF", "#FFF", "#EBF0F4", "#FFF", "" ],
     low: 3,
+    box: [ 1180, 560 ],
     ratio: [ 1.5, 1.5, 1.5, 0, 1.6484, 1.2885, 1.0883, 1.1487, 1.2262, 1.1897, 1.4207, 1.5038, 2.2642 ]
   }, {
     no: "FILE 03",
@@ -1821,8 +1823,8 @@ document.documentElement.classList.add("js");
       if (list.length > 1) [ list[(idx + 1) % list.length][0], list[(idx - 1 + list.length) % list.length][0] ].forEach(x => x && load(x));
     });
   };
-  const GAP = 10, sum = a => a.reduce((m, n) => m + n, 0);
-  const wOf = (h, r) => h * sum(r) + GAP * (r.length - 1), hOf = (w, r) => (w - GAP * (r.length - 1)) / sum(r);
+  const sum = a => a.reduce((m, n) => m + n, 0);
+  const wOf = (h, r) => h * sum(r), hOf = (w, r) => w / sum(r);
   const layout = () => {
     if (V.hidden) return;
     const W = V.clientWidth, H = V.clientHeight, phone = W < 760 || H < 520, many = cur.imgs.length > 1;
@@ -1834,7 +1836,8 @@ document.documentElement.classList.add("js");
     });
     vTitle.style.fontSize = "";
     if (phone) mode("phone"); else {
-      const maxW = Math.min(1280, W - 110), maxH = Math.min(900, H - 72), col = Math.round(Math.min(440, Math.max(340, maxW * .34)));
+      const box = W > 1e3 && cur.box || [ 1280, 900 ];
+      const maxW = Math.min(box[0], W - 110), maxH = Math.min(box[1], H - 72), col = Math.round(Math.min(440, Math.max(340, maxW * .34)));
       const rs = cur.ratio.filter(Boolean).map(r => [].concat(r));
       const area = a => sum(a.map(x => x[0] * x[1])), most = (a, i) => Math.round(Math.max(...a.map(x => x[i])));
       const side = rs.map(r => {
