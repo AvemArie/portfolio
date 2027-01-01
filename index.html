@@ -525,9 +525,6 @@ html:not(.js) .t4-body{ grid-template-rows:1fr; }
 .t4-kv i.hot{ background:var(--red); }
 .t4-kv.t4-row{ display:flex; gap:8px; flex-wrap:wrap; }
 .t4-kv.t4-row li{ border:2px solid var(--ink); padding:3px 8px; gap:6px; }
-.js .t4-chat > [style*="--k"]{ transition:opacity .25s ease, translate .35s cubic-bezier(.2,1.5,.4,1); transition-delay:calc(.6s + var(--k) * .18s); }
-.js .t4:not(.in) .t4-chat > [style*="--k"]{ opacity:0; translate:0 14px; }
-.t4.done .t4-chat > [style*="--k"]{ transition-delay:0s; }
 .t4-out .t4-bub:hover{ translate:-3px -2px; box-shadow:10px 9px 0 var(--ink); }
 @media (max-width: 999px){
   .t4-chat{ position:static; width:auto !important; transform:none; }
@@ -563,8 +560,6 @@ html:not(.js) .t4-body{ grid-template-rows:1fr; }
   .t4-out p{ font-size:14px !important; line-height:1.45 !important; }
   .t4-hl2{ margin-top:12px !important; }
 }
-.js .t4-cb{ transition:opacity .25s ease, translate .35s cubic-bezier(.2,1.5,.4,1); transition-delay:calc(.6s + var(--k) * .2s); }
-.js .t4:not(.in) .t4-cb{ opacity:0; translate:0 14px; }
 @media (max-width: 999px){
   .t4-in .t4-bub{ position:relative; isolation:isolate; background:none !important; border:0 !important; color:#fff !important; clip-path:none !important;
     font-weight:700; padding:10px 16px 11px 18px !important; transform:none !important; margin-left:24px !important; }
@@ -1020,10 +1015,6 @@ document.documentElement.classList.add("js");
       </div>
       <aside class="t4-phone" aria-label="Languages, tools and experience">
         <img class="t4-pic" data-solid src="about/phone.svg" width="863" height="1128" style="left:639px; top:-302px" alt="" loading="lazy" decoding="async">
-        <img class="t4-pic t4-cb" src="about/phone-chat-3.svg" width="464" height="378" style="left:855px; top:409px; --k:3" alt="" loading="lazy" decoding="async">
-        <img class="t4-pic t4-cb" src="about/phone-chat-2.svg" width="455" height="228" style="left:884px; top:252px; --k:2" alt="" loading="lazy" decoding="async">
-        <img class="t4-pic t4-cb" src="about/phone-chat-1.svg" width="456" height="283" style="left:911px; top:46px; --k:1" alt="" loading="lazy" decoding="async">
-        <img class="t4-pic t4-cb" src="about/phone-chat-0.svg" width="435" height="97" style="left:935px; top:-24px; --k:0" alt="" loading="lazy" decoding="async">
         <div class="t4-chat" role="group" aria-label="Chat with an unknown contact">
           <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t4-anon" viewBox="912.0 75.0 50.7 55.9"><g>
 <g>
@@ -1042,14 +1033,14 @@ document.documentElement.classList.add("js");
 </g>
 </symbol></svg>
           <div class="t4-chead"><span class="t4-cq">?</span><b>Unknown contact</b><small>online</small></div>
-          <div class="t4-in" style="--k:0"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Got a mission for you, but it needs certain stats. Tell me about yourself. What languages do you speak?</p></div>
-          <div class="t4-out" style="--k:2"><div class="t4-bub"><h3 class="t4-hl">Languages</h3>
+          <div class="t4-in"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Got a mission for you, but it needs certain stats. Tell me about yourself. What languages do you speak?</p></div>
+          <div class="t4-out"><div class="t4-bub"><h3 class="t4-hl">Languages</h3>
             <ul class="t4-kv"><li>Ukrainian<i class="hot">native</i></li><li>German<i>B2–C1</i></li><li>English<i>B2</i></li><li>Spanish<i>basic</i></li></ul></div></div>
-          <div class="t4-in" style="--k:3"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Tools?</p></div>
-          <div class="t4-out" style="--k:4"><div class="t4-bub"><h3 class="t4-hl">Tools</h3>
+          <div class="t4-in"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Tools?</p></div>
+          <div class="t4-out"><div class="t4-bub"><h3 class="t4-hl">Tools</h3>
             <ul class="t4-kv t4-row"><li>Figma<i class="hot">main</i></li><li>Affinity</li><li>Canva</li></ul></div></div>
-          <div class="t4-in" style="--k:5"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Any experience?</p></div>
-          <div class="t4-out" style="--k:6"><div class="t4-bub t4-xp"><h3 class="t4-hl">2025–26 · Social media <span class="amp">&amp;</span> video editing</h3>
+          <div class="t4-in"><svg class="t4-ava" aria-hidden="true"><use href="#t4-anon"/></svg><p class="t4-bub"><span class="t4-tl" aria-hidden="true"></span>Any experience?</p></div>
+          <div class="t4-out"><div class="t4-bub t4-xp"><h3 class="t4-hl">2025–26 · Social media <span class="amp">&amp;</span> video editing</h3>
             <p>Designed thumbnails, stickers and link-in-bio pages, and edited videos for TikTok, Instagram and YouTube channels I ran end to end.</p>
             <h3 class="t4-hl t4-hl2">2023–25 · Professional Dota 2 player</h3>
             <p>Competed in online pro leagues (EPL, CCT) with prize pools up to $50,000, closed qualifiers for offline events up to $500,000.</p></div></div>
